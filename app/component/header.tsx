@@ -6,11 +6,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Search, ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent, useLanguage } from "@/app/language";
 
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
     const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
     const pathname = usePathname();
+    const { language, setLanguage } = useLanguage();
+
+    const toggleLanguage = () => {
+        setLanguage(language === "vi" ? "en" : "vi");
+    };
 
     const menuItems = [
         { name: "Trang chủ", href: "/" },
@@ -41,6 +48,7 @@ export default function Header() {
     ];
 
     return (
+        <LocalizedContent>
         <header className="w-full bg-[#f9f5f0] relative z-50 shadow-sm border-b border-[#e8dfd5]/50">
 
             {/* Background */}
@@ -82,7 +90,7 @@ export default function Header() {
 
                         return (
                             <div
-                                key={index}
+                                key={item.href}
                                 className="relative py-4"
                                 onMouseEnter={() => hasSubMenu && setActiveDropdown(index)}
                                 onMouseLeave={() => hasSubMenu && setActiveDropdown(null)}
@@ -112,7 +120,7 @@ export default function Header() {
                                         >
                                             {item.subMenu?.map((sub, idx) => (
                                                 <Link
-                                                    key={idx}
+                                                    key={sub.href}
                                                     href={sub.href}
                                                     className="flex items-center px-4 py-3 text-[13px] text-[#8b6d4d] hover:bg-[#f9f5f0] hover:text-[#b58d63] rounded-xl transition-all"
                                                 >
@@ -130,11 +138,28 @@ export default function Header() {
                     <motion.button whileHover={{ scale: 1.1 }} className="ml-4 text-[#8b6d4d] hover:text-[#b58d63]">
                         <Search size={20} strokeWidth={2.5} />
                     </motion.button>
+                    <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.05 }}
+                        onClick={toggleLanguage}
+                        aria-label={language === "vi" ? "Switch to English" : "Chuyển sang tiếng Việt"}
+                        className="ml-2 rounded-full border border-[#b58d63]/40 px-3 py-1 text-xs font-bold tracking-wider text-[#8b6d4d] hover:bg-white"
+                    >
+                        {language === "vi" ? "EN" : "VI"}
+                    </motion.button>
                 </nav>
 
                 {/* MOBILE */}
                 <div className="flex lg:hidden items-center gap-4 relative z-50">
                     <Search size={20} className="text-[#8b6d4d]" />
+                    <button
+                        type="button"
+                        onClick={toggleLanguage}
+                        aria-label={language === "vi" ? "Switch to English" : "Chuyển sang tiếng Việt"}
+                        className="rounded-full border border-[#b58d63]/40 px-3 py-1 text-xs font-bold tracking-wider text-[#8b6d4d]"
+                    >
+                        {language === "vi" ? "EN" : "VI"}
+                    </button>
                     <button
                         onClick={() => setIsOpen(!isOpen)}
                         className="text-[#8b6d4d] p-1"
@@ -156,7 +181,7 @@ export default function Header() {
                     >
                         <div className="flex flex-col gap-2 overflow-y-auto h-full">
                             {menuItems.map((item, index) => (
-                                <div key={index} className="border-b border-[#e8dfd5]/50 py-2">
+                                <div key={item.href} className="border-b border-[#e8dfd5]/50 py-2">
                                     <div className="flex justify-between items-center">
                                         <Link
                                             href={item.href}
@@ -184,7 +209,7 @@ export default function Header() {
                                         >
                                             {item.subMenu.map((sub, idx) => (
                                                 <Link
-                                                    key={idx}
+                                                    key={sub.href}
                                                     href={sub.href}
                                                     onClick={() => setIsOpen(false)}
                                                     className="text-[#b58d63] text-base italic"
@@ -202,7 +227,7 @@ export default function Header() {
             </AnimatePresence>
 
             {/* PETALS */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <VisibleEffects className="absolute inset-0 pointer-events-none overflow-hidden">
                 {[...Array(3)].map((_, i) => (
                     <motion.span
                         key={i}
@@ -214,7 +239,8 @@ export default function Header() {
                         🌸
                     </motion.span>
                 ))}
-            </div>
+            </VisibleEffects>
         </header>
+        </LocalizedContent>
     );
 }

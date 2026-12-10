@@ -3,6 +3,9 @@
 import React from 'react';
 import { motion } from "framer-motion";
 import { Rocket, Flame, Lightbulb, Sparkles, CheckCircle2, ShieldCheck } from "lucide-react";
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 export default function MindsetSection() {
     const mindsets = [
@@ -35,33 +38,34 @@ export default function MindsetSection() {
     ];
 
     return (
+        <LocalizedContent>
         <div
             className="relative w-full py-16 flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat bg-fixed overflow-hidden"
             style={{ backgroundImage: "url('/picture/anhcv/background.jpg')" }}
         >
             {/* HIỆU ỨNG HOA LÁ RƠI */}
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(12)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 900],
-                            x: [0, Math.random() * 100 - 50],
+                            x: [0, seededRandom(i * 3 + 601) * 100 - 50],
                             rotate: [0, 720]
                         }}
                         transition={{
-                            duration: 12 + Math.random() * 15,
+                            duration: 12 + seededRandom(i * 3 + 602) * 15,
                             repeat: Infinity,
                             delay: i * 1.5,
                             ease: "linear"
                         }}
                         className="absolute text-2xl opacity-15"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 603) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             {/* Overlay nền mờ mịn */}
             <div className="absolute inset-0 bg-white/10 backdrop-blur-[6px] pointer-events-none" />
@@ -176,5 +180,6 @@ export default function MindsetSection() {
 
             </section>
         </div>
+        </LocalizedContent>
     );
 }

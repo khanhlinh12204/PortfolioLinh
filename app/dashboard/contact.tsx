@@ -4,11 +4,15 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, Send, Sparkles, Star, X } from 'lucide-react';
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent, useLanguage, translateText } from "@/app/language";
 
 const PETALS_COUNT = 15;
 type Petal = {
     id: number;
     x: number;
+    drift: number;
     delay: number;
     duration: number;
     size: number;
@@ -16,13 +20,24 @@ type Petal = {
 };
 type PetalCustom = {
     x: number;
+    drift: number;
     delay: number;
     duration: number;
 };
 
+const petals: Petal[] = Array.from({ length: PETALS_COUNT }, (_, i) => ({
+    id: i,
+    x: seededRandom(i * 6 + 1) * 100,
+    drift: seededRandom(i * 6 + 2) > 0.5 ? 5 : -5,
+    delay: seededRandom(i * 6 + 3) * 5,
+    duration: 10 + seededRandom(i * 6 + 4) * 10,
+    size: 15 + seededRandom(i * 6 + 5) * 20,
+    type: seededRandom(i * 6 + 6) > 0.6 ? '🌸' : '🍃'
+}));
+
 const ContactAndFooter = () => {
     const [isMounted, setIsMounted] = useState(false);
-    const [petals, setPetals] = useState<Petal[]>([]);
+    const { language } = useLanguage();
 
     // --- PHẦN MỚI: State quản lý Form và Pop-up ---
     const [showSuccess, setShowSuccess] = useState(false);
@@ -34,22 +49,13 @@ const ContactAndFooter = () => {
 
     useEffect(() => {
         setIsMounted(true);
-        const generatedPetals = Array.from({ length: PETALS_COUNT }).map((_, i) => ({
-            id: i,
-            x: Math.random() * 100,
-            delay: Math.random() * 5,
-            duration: 10 + Math.random() * 10,
-            size: 15 + Math.random() * 20,
-            type: Math.random() > 0.6 ? '🌸' : '🍃'
-        }));
-        setPetals(generatedPetals);
     }, []);
 
     // --- PHẦN MỚI: Hàm xử lý khi nhấn nút ---
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (!formData.name.trim()) {
-            alert("Bạn ơi, cho mình biết tên của bạn trước nhé! ✨");
+            alert(translateText("Bạn ơi, cho mình biết tên của bạn trước nhé! ✨", language));
             return;
         }
         setShowSuccess(true); // Mở pop-up thông báo
@@ -66,7 +72,7 @@ const ContactAndFooter = () => {
             y: '110vh',
             x: [
                 `${custom.x}%`,
-                `${custom.x + (Math.random() > 0.5 ? 5 : -5)}%`,
+                `${custom.x + custom.drift}%`,
                 `${custom.x}%`
             ],
             opacity: [0, 1, 1, 0],
@@ -83,6 +89,7 @@ const ContactAndFooter = () => {
     if (!isMounted) return null;
 
     return (
+        <LocalizedContent>
         <section className="relative w-full pt-32 pb-10 bg-[#fcfaf7] overflow-hidden min-h-screen flex flex-col justify-center">
 
             {/* 1. BACKGROUND */}
@@ -91,35 +98,35 @@ const ContactAndFooter = () => {
                     src="/picture/anhcv/background.jpg"
                     alt="decor"
                     fill
+                    sizes="100vw"
                     className="object-cover object-center opacity-30"
-                    priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-[#fcfaf7] via-transparent to-[#fcfaf7]"></div>
             </div>
 
             {/* 2. LAYER HIỆU ỨNG CÁNH HOA RƠI */}
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 900],
-                            x: [0, Math.random() * 120 - 60],
+                            x: [0, seededRandom(i * 3 + 1301) * 120 - 60],
                             rotate: [0, 720]
                         }}
                         transition={{
-                            duration: 12 + Math.random() * 15,
+                            duration: 12 + seededRandom(i * 3 + 1302) * 15,
                             repeat: Infinity,
                             delay: i * 1.5,
                             ease: "linear"
                         }}
                         className="absolute text-2xl opacity-20"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 1303) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             <div className="container mx-auto px-6 relative z-20">
 
@@ -187,6 +194,7 @@ const ContactAndFooter = () => {
                             src="/picture/khenthuong/anhlinh1.jpg"
                             alt="Portrait"
                             fill
+                            sizes="(max-width: 768px) calc(100vw - 3rem), 768px"
                             className="object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700"
                         />
 
@@ -341,6 +349,7 @@ const ContactAndFooter = () => {
                 )}
             </AnimatePresence>
         </section>
+        </LocalizedContent>
     );
 };
 

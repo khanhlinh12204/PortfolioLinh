@@ -1,8 +1,11 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 // Component Icon Máy bay
 const PaperPlaneIcon = () => (
@@ -41,7 +44,8 @@ function WavyPlaneEffect() {
                     <motion.div 
                         className="absolute top-1/2 right-[90%] w-40 h-[2px] border-t-2 border-dashed border-[#d85165]/20 -translate-y-1/2"
                         style={{ originX: 1 }}
-                        animate={{ opacity: [0.2, 0.5, 0.2] }}
+                        whileInView={{ opacity: [0.2, 0.5, 0.2] }}
+                        viewport={{ once: false }}
                         transition={{ duration: 2, repeat: Infinity }}
                     />
                 </div>
@@ -52,16 +56,20 @@ function WavyPlaneEffect() {
 
 function AutoChangingImage({ imageList, index, isRow2 = false, entranceDelay = 0 }: { imageList: string[], index: number, isRow2?: boolean, entranceDelay?: number }) {
     const [currentIndex, setCurrentIndex] = useState(0);
+    const imageRef = useRef<HTMLDivElement>(null);
+    const isInView = useInView(imageRef, { margin: "100px 0px", amount: 0.1 });
 
     useEffect(() => {
+        if (!isInView) return;
         const interval = setInterval(() => {
             setCurrentIndex((prev) => (prev + 1) % imageList.length);
         }, 6500 + (index * 500));
         return () => clearInterval(interval);
-    }, [imageList, index]);
+    }, [imageList, index, isInView]);
 
     return (
         <motion.div
+            ref={imageRef}
             initial={{
                 opacity: 0,
                 x: isRow2 ? (index % 2 === 0 ? 80 : -80) : (index % 2 === 0 ? -80 : 80),
@@ -100,6 +108,7 @@ function AutoChangingImage({ imageList, index, isRow2 = false, entranceDelay = 0
                             src={imageList[currentIndex]}
                             alt="activity"
                             fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
                             className="object-cover group-hover:scale-110 transition duration-700 p-2 rounded-[2.5rem]"
                         />
                     </motion.div>
@@ -214,6 +223,7 @@ export default function BeyondSection() {
     const [expandedSections, setExpandedSections] = useState<number[]>([]);
 
     return (
+        <LocalizedContent>
         <section className="w-full flex flex-col">
             {sections.map((sec, index) => (
                 <div 
@@ -231,28 +241,28 @@ export default function BeyondSection() {
                     <div className="absolute inset-0 bg-white/15 backdrop-blur-[2px] z-0 pointer-events-none" />
 
                     {/* Hiệu ứng hoa bay */}
-                    <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
+                    <VisibleEffects className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
                         {[...Array(15)].map((_, i) => (
                             <motion.div
                                 key={i}
                                 animate={{
                                     y: [0, 2000],
-                                    x: [0, Math.random() * 100 - 50],
+                                    x: [0, seededRandom(i * 3 + 1101) * 100 - 50],
                                     rotate: [0, 720]
                                 }}
                                 transition={{
-                                    duration: 18 + Math.random() * 12,
+                                    duration: 18 + seededRandom(i * 3 + 1102) * 12,
                                     repeat: Infinity,
                                     delay: i * 1.5,
                                     ease: "linear"
                                 }}
                                 className="absolute text-2xl opacity-[0.2]"
-                                style={{ left: `${Math.random() * 100}%`, top: "-5%" }}
+                                style={{ left: `${seededRandom(i * 3 + 1103) * 100}%`, top: "-5%" }}
                             >
                                 {i % 2 === 0 ? "🌸" : "🍃"}
                             </motion.div>
                         ))}
-                    </div>
+                    </VisibleEffects>
 
                     {/* NỘI DUNG CHÍNH */}
                     <div className="relative z-20 space-y-32">
@@ -413,28 +423,32 @@ export default function BeyondSection() {
                                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
                                     <motion.span
                                         className="absolute left-[3%] top-[24%] text-2xl opacity-50 drop-shadow-sm sm:left-[5%] sm:text-3xl"
-                                        animate={{ y: [0, -14, 4, 0], x: [0, 8, -3, 0], rotate: [0, 18, -12, 0], opacity: [0.35, 0.7, 0.45, 0.35] }}
+                                        whileInView={{ y: [0, -14, 4, 0], x: [0, 8, -3, 0], rotate: [0, 18, -12, 0], opacity: [0.35, 0.7, 0.45, 0.35] }}
+                                        viewport={{ once: false }}
                                         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
                                     >
                                         🌸
                                     </motion.span>
                                     <motion.span
                                         className="absolute right-[4%] top-[39%] text-xl opacity-45 sm:right-[6%] sm:text-2xl"
-                                        animate={{ y: [0, 12, -8, 0], x: [0, -7, 5, 0], rotate: [0, -24, 14, 0], opacity: [0.3, 0.6, 0.4, 0.3] }}
+                                        whileInView={{ y: [0, 12, -8, 0], x: [0, -7, 5, 0], rotate: [0, -24, 14, 0], opacity: [0.3, 0.6, 0.4, 0.3] }}
+                                        viewport={{ once: false }}
                                         transition={{ duration: 8, delay: 0.8, repeat: Infinity, ease: "easeInOut" }}
                                     >
                                         🍃
                                     </motion.span>
                                     <motion.span
                                         className="absolute left-[47%] top-[70%] text-lg text-[#d85165]/60 sm:left-[48%] sm:text-xl"
-                                        animate={{ y: [0, -10, 0], scale: [0.8, 1.15, 0.8], opacity: [0.25, 0.75, 0.25] }}
+                                        whileInView={{ y: [0, -10, 0], scale: [0.8, 1.15, 0.8], opacity: [0.25, 0.75, 0.25] }}
+                                        viewport={{ once: false }}
                                         transition={{ duration: 3.8, delay: 1.2, repeat: Infinity, ease: "easeInOut" }}
                                     >
                                         ✦
                                     </motion.span>
                                     <motion.span
                                         className="absolute right-[24%] top-[11%] text-sm text-[#d85165]/50 sm:right-[28%] sm:text-base"
-                                        animate={{ y: [0, -8, 2, 0], rotate: [0, 45, 90], opacity: [0.2, 0.65, 0.2] }}
+                                        whileInView={{ y: [0, -8, 2, 0], rotate: [0, 45, 90], opacity: [0.2, 0.65, 0.2] }}
+                                        viewport={{ once: false }}
                                         transition={{ duration: 4.5, delay: 0.5, repeat: Infinity, ease: "easeInOut" }}
                                     >
                                         ✧
@@ -472,5 +486,6 @@ export default function BeyondSection() {
                 </div>
             ))}
         </section>
+        </LocalizedContent>
     );
 }

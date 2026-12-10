@@ -3,6 +3,9 @@
 import React, { useState } from 'react'; // Thêm useState vào đây
 import { motion, AnimatePresence } from 'framer-motion'; // Thêm AnimatePresence
 import { ReactNode } from 'react';
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 type SVGIconProps = {
     children: ReactNode;
@@ -59,33 +62,35 @@ export default function CTASection() {
     const [showPhone, setShowPhone] = useState(false); // Đưa state vào trong đây
 
     return (
+        <LocalizedContent>
         <div
             className="relative w-full py-20 flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat bg-fixed overflow-hidden"
             style={{ backgroundImage: "url('/picture/anhcv/background.jpg')" }}
         >
             {/* 1. HIỆU ỨNG CÁNH HOA BAY PHƠI PHỚI */}
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(10)].map((_, i) => (
                     <motion.div
                         key={i}
-                        animate={{
+                        whileInView={{
                             y: [0, 800],
-                            x: [0, Math.random() * 60 - 30],
+                            x: [0, seededRandom(i * 3 + 201) * 60 - 30],
                             rotate: [0, 360]
                         }}
+                        viewport={{ once: false }}
                         transition={{
-                            duration: 15 + Math.random() * 10,
+                            duration: 15 + seededRandom(i * 3 + 202) * 10,
                             repeat: Infinity,
                             delay: i * 2,
                             ease: "linear"
                         }}
                         className="absolute text-xl opacity-20"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 203) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             <div className="absolute inset-0 bg-white/20 backdrop-blur-[6px] pointer-events-none z-5" />
 
@@ -247,5 +252,6 @@ export default function CTASection() {
                 )}
             </AnimatePresence>
         </div>
+        </LocalizedContent>
     );
 }

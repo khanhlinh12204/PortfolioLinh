@@ -2,6 +2,9 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 import {
   Users,
   Terminal,
@@ -82,6 +85,7 @@ function ExpandableList({ items }: { items: any[] }) {
   const displayedItems = isExpanded ? items : items.slice(0, threshold);
 
   return (
+    <LocalizedContent>
     <div className="space-y-3 relative z-30">
       <AnimatePresence mode="popLayout">
         {displayedItems.map((item, i) => (
@@ -120,6 +124,7 @@ function ExpandableList({ items }: { items: any[] }) {
         </button>
       )}
     </div>
+    </LocalizedContent>
   );
 }
 
@@ -128,7 +133,8 @@ function BigRotatingPetal({ config }: { config: any }) {
     <motion.div
       className="absolute pointer-events-none opacity-[0.10] group-hover:opacity-[0.25] transition-opacity duration-700 z-10 text-[180px] blur-[1px]"
       style={{ top: config.top, left: config.left, right: config.right, bottom: config.bottom }}
-      animate={{ rotate: [config.initialRotate, config.initialRotate + 360] }}
+      whileInView={{ rotate: [config.initialRotate, config.initialRotate + 360] }}
+      viewport={{ once: false }}
       transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
     >🌸</motion.div>
   );
@@ -139,6 +145,7 @@ export default function AcademicActivities() {
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
 
   return (
+    <LocalizedContent>
     <section className="relative py-20 px-4 md:px-12 bg-[#fffcfb] overflow-hidden"
      style={{
         backgroundImage: "url('/picture/anhcv/background.jpg')",
@@ -153,17 +160,18 @@ export default function AcademicActivities() {
       <div className="absolute inset-0 bg-[#fff9fa]/20 backdrop-blur-[2px] z-[1] pointer-events-none" />
 
       {/* 3. HIỆU ỨNG CÁNH HOA RƠI */}
-      <div className="absolute inset-0 pointer-events-none z-[2] overflow-hidden">
+      <VisibleEffects className="absolute inset-0 pointer-events-none z-[2] overflow-hidden">
         {[...Array(12)].map((_, i) => (
           <motion.div
             key={i}
-            animate={{
+            whileInView={{
               y: [-100, 1500],
               x: [0, Math.sin(i) * 100],
               rotate: [0, 360 * (i % 2 === 0 ? 1 : -1)]
             }}
+            viewport={{ once: false }}
             transition={{
-              duration: 20 + Math.random() * 10,
+              duration: 20 + seededRandom(i + 1201) * 10,
               repeat: Infinity,
               delay: i * 2,
               ease: "linear"
@@ -174,7 +182,7 @@ export default function AcademicActivities() {
             {i % 3 === 0 ? "🌸" : i % 3 === 1 ? "💮" : "🍃"}
           </motion.div>
         ))}
-      </div>
+      </VisibleEffects>
 
       <div className="max-w-7xl mx-auto relative z-10">
 
@@ -312,5 +320,6 @@ export default function AcademicActivities() {
         }
       `}</style>
     </section>
+    </LocalizedContent>
   );
 }

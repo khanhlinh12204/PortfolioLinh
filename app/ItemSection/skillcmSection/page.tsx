@@ -3,7 +3,9 @@
 import { motion } from "framer-motion";
 import { Code2, BrainCircuit, Database, Globe, Sparkles } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 // --- DỮ LIỆU KỸ NĂNG ---
 const skillsData = [
@@ -59,34 +61,24 @@ const skillsData = [
   },
 ];
 
-const FloatingPetals = () => {
-  const [petals, setPetals] = useState<{
-    id: number;
-    left: number;
-    delay: number;
-    duration: number;
-    size: number;
-  }[]>([]);
-  useEffect(() => {
-    const newPetals = Array.from({ length: 15 }).map((_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      delay: Math.random() * 10,
-      duration: 10 + Math.random() * 15,
-      size: 15 + Math.random() * 20,
-    }));
-    setPetals(newPetals);
-  }, []);
+const floatingPetals = Array.from({ length: 15 }, (_, id) => ({
+  id,
+  left: seededRandom(id * 5 + 1) * 100,
+  drift: seededRandom(id * 5 + 2) * 10 - 5,
+  delay: seededRandom(id * 5 + 3) * 10,
+  duration: 10 + seededRandom(id * 5 + 4) * 15,
+  size: 15 + seededRandom(id * 5 + 5) * 20,
+}));
 
-  return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
-      {petals.map((petal) => (
+const FloatingPetals = () => (
+    <VisibleEffects className="absolute inset-0 pointer-events-none overflow-hidden z-10">
+      {floatingPetals.map((petal) => (
         <motion.div
           key={petal.id}
           initial={{ y: -50, x: `${petal.left}vw`, rotate: 0, opacity: 0 }}
           animate={{
             y: "110vh",
-            x: `${petal.left + (Math.random() * 10 - 5)}vw`,
+            x: `${petal.left + petal.drift}vw`,
             rotate: 360,
             opacity: [0, 0.6, 0]
           }}
@@ -102,12 +94,12 @@ const FloatingPetals = () => {
           🌸
         </motion.div>
       ))}
-    </div>
+    </VisibleEffects>
   );
-};
 
 export default function SkillSection() {
   return (
+    <LocalizedContent>
     <section className="relative w-full py-10 flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat bg-fixed overflow-hidden"
       style={{ backgroundImage: "url('/picture/anhcv/background.jpg')" }} >
       {/* Lớp phủ phía trên ảnh nền */}
@@ -121,7 +113,8 @@ export default function SkillSection() {
       < FloatingPetals />
 
       <motion.div
-        animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
+        whileInView={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
+        viewport={{ once: false }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         className="absolute top-[-5%] left-[-5%] w-[500px] h-[500px] bg-pink-100/30 blur-[100px] rounded-full pointer-events-none"
       />
@@ -167,7 +160,8 @@ export default function SkillSection() {
           <div className="absolute inset-16 bg-[#ff8fa3] rounded-full blur-[90px] opacity-30 animate-pulse" />
           <div className="relative w-full h-full overflow-hidden rounded-[60%_40%_30%_70%/60%_30%_70%_40%] animate-[morph_10s_ease-in-out_infinite] border-4 border-white shadow-[0_30px_60px_rgba(255,183,197,0.3)] bg-white/50 backdrop-blur-md flex items-center justify-center">
             <motion.div
-              animate={{ rotate: [0, 5, -5, 0] }}
+              whileInView={{ rotate: [0, 5, -5, 0] }}
+              viewport={{ once: false }}
               transition={{ duration: 12, repeat: Infinity }}
               className="absolute pointer-events-none select-none opacity-[0.05]"
             >
@@ -189,7 +183,8 @@ export default function SkillSection() {
             </div>
           </div>
           <motion.div
-            animate={{ rotate: 360 }}
+            whileInView={{ rotate: 360 }}
+            viewport={{ once: false }}
             transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
             className="absolute inset-[-48px] pointer-events-none"
           >
@@ -198,8 +193,8 @@ export default function SkillSection() {
                 key={i}
                 className="absolute text-2xl md:text-3xl opacity-70"
                 style={{
-                  top: `${50 + 55 * Math.cos(i * 60 * Math.PI / 180)}%`,
-                  left: `${50 + 55 * Math.sin(i * 60 * Math.PI / 180)}%`,
+                  top: `${Number((50 + 55 * Math.cos(i * 60 * Math.PI / 180)).toFixed(4))}%`,
+                  left: `${Number((50 + 55 * Math.sin(i * 60 * Math.PI / 180)).toFixed(4))}%`,
                   transform: 'translate(-50%, -50%)',
                 }}
               >
@@ -245,21 +240,22 @@ export default function SkillSection() {
                       <span>{skill.name}</span>
                       <span className="text-[#ff4d6d]">{skill.level}%</span>
                     </div>
-                    <div className="h-[5px] w-full bg-pink-50/50 rounded-full relative shadow-inner border border-pink-100/20">
+                    <div className="relative h-[5px] w-full rounded-full border border-pink-100/20 bg-pink-50/50 shadow-inner">
                       <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
+                        initial={{ scaleX: 0 }}
+                        whileInView={{ scaleX: skill.level / 100 }}
                         transition={{ duration: 2, ease: "circOut", delay: 0.8 + index * 0.1 }}
-                        className={`h-full bg-gradient-to-r ${group.color} relative rounded-full`}
+                        style={{ transformOrigin: "left center" }}
+                        className={`absolute inset-y-0 left-0 h-full w-full rounded-full bg-gradient-to-r ${group.color}`}
+                      />
+                      <motion.span
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                        style={{ left: `calc(${skill.level}% + 2px)` }}
+                        className="absolute top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 text-[16px]"
                       >
-                        <motion.span
-                          animate={{ rotate: 360 }}
-                          transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                          className="absolute right-[-10px] top-1/2 -translate-y-1/2 text-[16px] z-20"
-                        >
-                          🌸
-                        </motion.span>
-                      </motion.div>
+                        🌸
+                      </motion.span>
                     </div>
                   </div>
                 ))}
@@ -275,6 +271,7 @@ export default function SkillSection() {
           50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
         }
       `}</style>
-    </section >
+    </section>
+    </LocalizedContent>
   );
 }

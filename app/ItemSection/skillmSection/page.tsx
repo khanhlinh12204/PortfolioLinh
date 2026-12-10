@@ -4,6 +4,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Users, Brain, Timer, BookOpen, MessageCircle, Target, GraduationCap, ChevronDown, ChevronUp } from "lucide-react";
 import Image from 'next/image';
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 const softSkills = [
     {
@@ -90,6 +92,7 @@ export default function SoftSkillSoftDesign() {
     const visibleSkills = isExpanded ? softSkills : softSkills.slice(0, 4);
 
     return (
+        <LocalizedContent>
         <section className="relative w-full py-3 flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat bg-fixed overflow-hidden"
             style={{ backgroundImage: "url('/picture/anhcv/background.jpg')" }}>
 
@@ -97,18 +100,19 @@ export default function SoftSkillSoftDesign() {
             <div className="absolute inset-0 bg-white/40 backdrop-blur-[1px]" />
 
             {/* Hiệu ứng cánh hoa rơi */}
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(15)].map((_, i) => {
                     const left = (i * 37) % 100;
                     const drift = (i % 2 === 0 ? 1 : -1) * (30 + (i % 4) * 12);
                     return (
                     <motion.div
                         key={i}
-                        animate={{
+                        whileInView={{
                             y: [0, 900],
                             x: [0, drift],
                             rotate: [0, 720]
                         }}
+                        viewport={{ once: false }}
                         transition={{
                             duration: 14 + (i % 5) * 2,
                             repeat: Infinity,
@@ -122,7 +126,7 @@ export default function SoftSkillSoftDesign() {
                     </motion.div>
                     );
                 })}
-            </div>
+            </VisibleEffects>
 
             <div className="relative z-10 w-full max-w-[1300px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20">
 
@@ -224,11 +228,11 @@ export default function SoftSkillSoftDesign() {
                         <div className="absolute -top-10 -right-10 w-32 h-32 opacity-40 rotate-12 pointer-events-none z-20"><span className="text-7xl">🌸</span></div>
                         <div className="absolute -bottom-5 -left-10 w-24 h-24 opacity-30 -rotate-12 pointer-events-none z-20"><span className="text-6xl">🌿</span></div>
                         <div className="absolute inset-0 z-0 scale-160">
-                            <Image src="/picture/anhcv/nen2.png" alt="Khung" fill className="object-contain opacity-90 pl-15 -mt-8" />
+                            <Image src="/picture/anhcv/nen2.png" alt="Khung" fill sizes="420px" className="object-contain opacity-90 pl-15 -mt-8" />
                         </div>
                         <div className="absolute inset-0 z-10 w-200 flex items-center justify-center pr-55">
                             <div className="relative w-full h-full">
-                                <Image src="/picture/khenthuong/clb3.png" alt="Khánh Linh" fill className="object-contain drop-shadow-6xl" priority />
+                                <Image src="/picture/khenthuong/clb3.png" alt="Khánh Linh" fill sizes="420px" className="object-contain drop-shadow-6xl" priority />
                             </div>
                         </div>
                         <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-30 w-full text-center">
@@ -258,5 +262,6 @@ export default function SoftSkillSoftDesign() {
                 .animate-shine { animation: shine 1s; }
             `}</style>
         </section>
+        </LocalizedContent>
     );
 }

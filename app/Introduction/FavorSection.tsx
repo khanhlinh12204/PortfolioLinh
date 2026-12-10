@@ -2,6 +2,9 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 import {
     Coffee, Waves, Palette, Heart, Sparkles,
     ArrowRight, Quote, Sunset, Stars, Compass, Tent
@@ -18,41 +21,44 @@ const personalityTags = [
 
 const AboutMeSection = () => {
     return (
+        <LocalizedContent>
         <div
             className="relative w-full py-16 flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat bg-fixed overflow-hidden"
             style={{ backgroundImage: "url('/picture/anhcv/background.jpg')" }}
         >
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 900],
-                            x: [0, Math.random() * 120 - 60],
+                            x: [0, seededRandom(i * 3 + 101) * 120 - 60],
                             rotate: [0, 720]
                         }}
                         transition={{
-                            duration: 12 + Math.random() * 15,
+                            duration: 12 + seededRandom(i * 3 + 102) * 15,
                             repeat: Infinity,
                             delay: i * 1.5,
                             ease: "linear"
                         }}
                         className="absolute text-2xl opacity-20"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 103) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
             {/* Overlay nền mờ mịn */}
             <div className="absolute inset-0 bg-white/10 backdrop-blur-[6px] pointer-events-none" />
 
             {/* Các hạt bokeh trang trí */}
-            <motion.div
-                animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-                transition={{ duration: 8, repeat: Infinity }}
-                className="absolute top-20 left-[5%] w-64 h-64 bg-[#b53d54]/20 rounded-full blur-[100px]"
-            />
+            <VisibleEffects className="absolute inset-0 pointer-events-none">
+                <motion.div
+                    animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
+                    transition={{ duration: 8, repeat: Infinity }}
+                    className="absolute top-20 left-[5%] w-64 h-64 bg-[#b53d54]/20 rounded-full blur-[100px]"
+                />
+            </VisibleEffects>
 
             <section className="relative z-10 w-full max-w-7xl px-6 lg:px-12">
 
@@ -191,6 +197,7 @@ const AboutMeSection = () => {
                 </div>
             </section>
         </div>
+        </LocalizedContent>
     );
 };
 

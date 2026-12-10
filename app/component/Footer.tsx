@@ -3,6 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 /* ICON SOCIAL */
 const SocialIcon = ({ type }: { type: string }) => {
@@ -32,6 +35,7 @@ const Footer = () => {
     if (!mounted) return null;
 
     return (
+        <LocalizedContent>
         <footer className="relative w-full py-20 bg-[#fcfaf7] overflow-hidden border-t">
 
             {/* BACKGROUND */}
@@ -44,13 +48,13 @@ const Footer = () => {
             </div>
 
             {/* FLOAT ICON */}
-            <div className="absolute inset-0 z-10 pointer-events-none">
+            <VisibleEffects className="absolute inset-0 z-10 pointer-events-none">
                 {[...Array(10)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 800],
-                            x: [0, Math.random() * 80 - 40],
+                            x: [0, seededRandom(i * 2 + 1001) * 80 - 40],
                             rotate: [0, 360],
                         }}
                         transition={{
@@ -64,7 +68,7 @@ const Footer = () => {
                         {i % 2 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             <div className="container mx-auto px-6 relative z-20">
 
@@ -182,6 +186,7 @@ const Footer = () => {
                 </div>
             </div>
         </footer>
+        </LocalizedContent>
     );
 };
 

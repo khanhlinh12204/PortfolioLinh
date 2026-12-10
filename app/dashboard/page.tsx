@@ -7,12 +7,15 @@ import Intro from './Intro';
 import AwardsSection from './achieve';
 import JourneySection from './active';
 import ContactSection from './contact';
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 const Appdashboard = () => {
     return (
 
+        <LocalizedContent>
         <div className="relative overflow-hidden">
-            <section className="relative w-full h-screen bg-[#fcfaf7] overflow-hidden flex items-center justify-center">
+            <section className="relative min-h-[100svh] w-full bg-[#fcfaf7] overflow-hidden flex items-center justify-center md:h-screen">
 
                 {/* --- LỚP 1: BACKGROUND TOÀN MÀN HÌNH --- */}
                 <div className="absolute inset-0 z-10 pointer-events-none">
@@ -20,20 +23,19 @@ const Appdashboard = () => {
                         src="/picture/anhcv/background.jpg"
                         alt="Background Decor"
                         fill
+                        sizes="100vw"
                         className="object-cover opacity-90"
                         priority
                     />
                 </div>
 
                 {/* --- CONTAINER CHÍNH --- */}
-                <div className="relative z-30 w-full max-w-[1500px] px-10 md:px-20 flex flex-col md:flex-row items-center justify-between gap-12">
+                <div className="relative z-30 w-full max-w-[1500px] px-4 py-8 sm:px-6 sm:py-10 md:px-20 md:py-0 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
 
                     {/* PHẦN 1: HÌNH ẢNH (BÊN TRÁI) - GIỮ NGUYÊN HOÀN TOÀN */}
-                    <div className="flex-1 flex flex-col items-center justify-center relative">
+                    <div className="relative flex w-full min-w-0 flex-1 flex-col items-center justify-center">
                         {/* --- CỤM ẢNH BAY BỔNG (GIỮ NGUYÊN) --- */}
-                        <div className="relative w-[420px] h-[420px] md:w-[520px] md:h-[520px] scale-120 lg:scale-135 
-        animate-[float_4s_ease-in-out_infinite]"
-                        >
+                        <div className="relative aspect-square w-full max-w-[360px] scale-100 animate-[float_4s_ease-in-out_infinite] sm:max-w-[420px] sm:scale-105 md:h-[520px] md:w-[520px] md:max-w-none md:scale-120 lg:scale-135">
                             <style dangerouslySetInnerHTML={{
                                 __html: `
             @keyframes float {
@@ -48,24 +50,27 @@ const Appdashboard = () => {
                                     src="/picture/anhcv/nen2.png"
                                     alt="Khung nền"
                                     fill
+                                    sizes="(max-width: 640px) 100vw, 520px"
                                     className="object-contain"
+                                    loading="eager"
                                 />
                             </div>
 
                             {/* 2. LỚP NHÂN VẬT & TÊN KHÁNH LINH */}
-                            <div className="absolute inset-0 z-10 p-12 md:p-14 flex items-center justify-center">
-                                <div className="relative w-full h-[420px] -mt-6">
+                            <div className="absolute inset-0 z-10 flex items-center justify-center p-4 sm:p-8 md:p-14">
+                                <div className="relative -mt-4 h-full w-full sm:-mt-6">
                                     <Image
                                         src="/picture/anhcv/anhKL5.png"
                                         alt="Khánh Linh"
                                         fill
+                                        sizes="(max-width: 640px) 100vw, 520px"
                                         className="object-contain"
                                         priority
                                     />
                                 </div>
 
                                 <div className="absolute inset-0 z-20 flex items-end justify-center pb-[10%] md:pb-[8%] pointer-events-none">
-                                    <p className="text-7xl md:text-8xl font-normal text-white whitespace-nowrap tracking-wider drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)] font-[family-name:var(--font-sedgwick)]"
+                                    <p className="whitespace-nowrap text-5xl font-normal tracking-wide text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)] font-[family-name:var(--font-sedgwick)] sm:text-6xl sm:tracking-wider md:text-8xl"
                                         style={{
                                             textShadow: '2px 2px 10px rgba(216, 81, 101, 0.8), 0 0 20px rgba(255, 255, 255, 0.5)',
                                             textTransform: 'none'
@@ -78,77 +83,77 @@ const Appdashboard = () => {
                         </div>
 
 
-                        <div className="w-full text-center mt-16 md:mt-24 max-w-3xl px-8 flex flex-col items-center gap-6 relative group">
+                        <div className="relative mt-8 flex w-full max-w-3xl flex-col items-center gap-4 px-4 text-center group sm:gap-6 sm:px-8 md:mt-24">
                             {/* Dấu ngoặc kép trang trí phía trên bên trái - mờ và lớn */}
-                            <span className="absolute -top-10 -left-6 text-8xl text-[#4a3728] opacity-10 font-serif select-none group-hover:opacity-20 transition-opacity">
+                            <span className="absolute -left-1 -top-7 select-none font-serif text-6xl text-[#4a3728] opacity-10 transition-opacity group-hover:opacity-20 sm:-left-6 sm:-top-10 sm:text-8xl">
                                 “
                             </span>
 
                             {/* Nội dung trích dẫn - Dùng Gradient và Shadow để nổi bật */}
-                            <p className="text-transparent bg-clip-text bg-gradient-to-r from-[#4a3728] via-[#6f5643] to-[#4a3728] 
-                  text-3xl md:text-3xl font-extrabold leading-snug tracking-tighter italic
-                  drop-shadow-[0_2px_2px_rgba(74,55,40,0.15)]"
+                            <p className="bg-gradient-to-r from-[#4a3728] via-[#6f5643] to-[#4a3728] bg-clip-text text-xl font-extrabold leading-relaxed tracking-tight text-transparent italic drop-shadow-[0_2px_2px_rgba(74,55,40,0.15)] sm:text-2xl sm:leading-snug md:text-3xl"
                                 style={{ textTransform: 'none' }}
                             >
                                 “Không có khó khăn nào là mãi mãi. Chỉ cần bạn kiên trì, mọi thứ rồi sẽ ổn”
                             </p>
 
                             {/* Dấu ngoặc kép trang trí phía dưới bên phải */}
-                            <span className="absolute -bottom-16 -right-6 text-8xl text-[#4a3728] opacity-10 font-serif select-none group-hover:opacity-20 transition-opacity">
+                            <span className="absolute -bottom-12 -right-1 select-none font-serif text-6xl text-[#4a3728] opacity-10 transition-opacity group-hover:opacity-20 sm:-bottom-16 sm:-right-6 sm:text-8xl">
                                 ”
                             </span>
 
                             {/* Thanh trang trí được thiết kế lại: tinh tế hơn, gradient */}
-                            <div className="w-40 h-1 bg-gradient-to-r from-transparent via-[#4a3728] to-transparent rounded-full opacity-30 mt-4 group-hover:opacity-50 transition-opacity"></div>
+                            <div className="mt-1 h-1 w-28 rounded-full bg-gradient-to-r from-transparent via-[#4a3728] to-transparent opacity-30 transition-opacity group-hover:opacity-50 sm:mt-4 sm:w-40"></div>
                         </div>
                     </div>
 
                     {/* PHẦN 2: VĂN BẢN (BÊN PHẢI) - CÓ CÁNH HOA RƠI BÊN TRONG KHUNG */}
-                    <div className="flex-[1] flex items-center justify-center z-20">
+                    <div className="z-20 w-full max-w-[600px] px-4 md:flex-1 md:px-0">
 
                         <motion.div
                             initial={{ opacity: 0, x: 30 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.8 }}
-                            className="relative overflow-hidden backdrop-blur-md bg-white/10 border border-white/30 p-8 md:p-10 rounded-[40px] shadow-[0_10px_40px_rgba(0,0,0,0.03)] max-w-[600px] transition-all duration-500 hover:bg-white/15"
+                            className="relative w-full overflow-hidden rounded-[30px] border border-white/30 bg-white/10 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.03)] backdrop-blur-md transition-all duration-500 hover:bg-white/15 sm:rounded-[36px] sm:p-8 md:rounded-[40px] md:p-10"
                         >
 
                             {/* --- HIỆU ỨNG HOA RƠI NỘI BỘ --- */}
-                            <motion.div
-                                animate={{
-                                    y: [-20, 400],
-                                    x: [0, 20, -20, 0],
-                                    rotate: [0, 360]
-                                }}
-                                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                                className="absolute top-0 left-[20%] text-2xl opacity-30 pointer-events-none"
-                            >
-                                🌸
-                            </motion.div>
+                            <VisibleEffects className="absolute inset-0 pointer-events-none">
+                                <motion.div
+                                    animate={{
+                                        y: [-20, 400],
+                                        x: [0, 20, -20, 0],
+                                        rotate: [0, 360]
+                                    }}
+                                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                                    className="absolute top-0 left-[20%] text-2xl opacity-30"
+                                >
+                                    🌸
+                                </motion.div>
 
-                            <motion.div
-                                animate={{
-                                    y: [-20, 400],
-                                    x: [0, -30, 30, 0],
-                                    rotate: [360, 0]
-                                }}
-                                transition={{ duration: 10, repeat: Infinity, ease: "linear", delay: 2 }}
-                                className="absolute top-0 right-[15%] text-xl opacity-25 pointer-events-none"
-                            >
-                                🌸
-                            </motion.div>
+                                <motion.div
+                                    animate={{
+                                        y: [-20, 400],
+                                        x: [0, -30, 30, 0],
+                                        rotate: [360, 0]
+                                    }}
+                                    transition={{ duration: 10, repeat: Infinity, ease: "linear", delay: 2 }}
+                                    className="absolute top-0 right-[15%] text-xl opacity-25"
+                                >
+                                    🌸
+                                </motion.div>
 
-                            <motion.div
-                                animate={{
-                                    y: [-20, 400],
-                                    x: [0, 15, -15, 0],
-                                    rotate: [0, 180]
-                                }}
-                                transition={{ duration: 12, repeat: Infinity, ease: "linear", delay: 5 }}
-                                className="absolute top-0 left-[50%] text-lg opacity-20 pointer-events-none"
-                            >
-                                🌸
-                            </motion.div>
+                                <motion.div
+                                    animate={{
+                                        y: [-20, 400],
+                                        x: [0, 15, -15, 0],
+                                        rotate: [0, 180]
+                                    }}
+                                    transition={{ duration: 12, repeat: Infinity, ease: "linear", delay: 5 }}
+                                    className="absolute top-0 left-[50%] text-lg opacity-20"
+                                >
+                                    🌸
+                                </motion.div>
+                            </VisibleEffects>
 
                             {/* --- NỘI DUNG CHÍNH --- */}
                             <div className="relative z-10">
@@ -157,7 +162,7 @@ const Appdashboard = () => {
                                     <span className="text-lg md:text-xl text-[#d88c51] font-semibold mb-2 block tracking-tight">
                                         Xin chào, mình là
                                     </span>
-                                    <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-[#4a3728] leading-tight tracking-tighter">
+                                    <h1 className="text-4xl font-bold leading-tight tracking-tighter text-[#4a3728] sm:text-5xl md:text-6xl lg:text-7xl">
                                         Nguyễn Khánh Linh
                                     </h1>
                                     <div className="w-16 h-1 bg-[#d85165] mt-3 rounded-full opacity-70"></div>
@@ -179,7 +184,7 @@ const Appdashboard = () => {
                                 </div>
 
                                 {/* Social & CTA */}
-                                <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-white/30 pt-8">
+                                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/30 pt-6 sm:mt-10 sm:gap-6 sm:pt-8">
                                     <div className="flex gap-5 items-center">
                                         {/* Nút Facebook - Tăng kích thước lên w-12 h-12 */}
                                         <a href="https://www.facebook.com/nguyen.khanh.linh.497701/" className="w-12 h-12 flex items-center justify-center rounded-full bg-white/40 text-[#4a3728] border border-white/20 hover:bg-[#d85165] hover:text-white transition-all shadow-md group">
@@ -230,8 +235,7 @@ const Appdashboard = () => {
                 <ContactSection />
             </div>
         </div>
-
-
+        </LocalizedContent>
     );
 };
 

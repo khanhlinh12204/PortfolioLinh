@@ -14,6 +14,7 @@ import {
     Terminal,
     Quote
 } from 'lucide-react';
+import { LocalizedContent } from "@/app/language";
 
 const INTERNSHIP_STEPS = [
     {
@@ -50,6 +51,7 @@ const INTERNSHIP_STEPS = [
 
 const InternshipRoadmap = () => {
     return (
+        <LocalizedContent>
         <div
             className="relative w-full overflow-hidden bg-cover bg-center bg-no-repeat bg-fixed py-12 sm:py-16 lg:py-20"
             style={{ backgroundImage: "url('/picture/anhcv/background.jpg')" }}
@@ -350,6 +352,7 @@ const InternshipRoadmap = () => {
                 </div>
             </section>
         </div>
+        </LocalizedContent>
     );
 };
 

@@ -4,6 +4,9 @@ import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Quote, Sparkles, GraduationCap, Code, Rocket, Star, Heart, Brain, Zap, Compass } from 'lucide-react';
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent, translateText, useLanguage } from "@/app/language";
 
 const GLOSSY_STYLES = [
     { bg: "bg-[#f2cbd4]/30", border: "border-[#f2cbd4]/60", shadow: "shadow-[0_8px_15px_rgba(242,203,212,0.3)]", glow: "group-hover:ring-[#f2cbd4]/50" },
@@ -26,11 +29,16 @@ const PHILOSOPHY_LIST = [
 ];
 
 export default function JourneyStorySection() {
+    const { language } = useLanguage();
     const [isMounted, setIsMounted] = useState(false);
     useEffect(() => { setIsMounted(true); }, []);
     if (!isMounted) return null;
 
     const formatHighlightText = (sentence: string): React.ReactNode => {
+        if (language === "en") {
+            return translateText(sentence, language);
+        }
+
         const keywords = [
             "Sinh viên 5 tốt",
             "ICPC",
@@ -79,41 +87,42 @@ export default function JourneyStorySection() {
     };
 
     return (
+        <LocalizedContent>
         <section id="hanh-trinh"
             className="relative w-full py-20 overflow-hidden min-h-screen bg-fixed bg-cover bg-center "
             style={{ backgroundImage: "url('/picture/anhcv/background.jpg')" }}
         >
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 900],
-                            x: [0, Math.random() * 120 - 60],
+                            x: [0, seededRandom(i * 3 + 501) * 120 - 60],
                             rotate: [0, 720]
                         }}
                         transition={{
-                            duration: 12 + Math.random() * 15,
+                            duration: 12 + seededRandom(i * 3 + 502) * 15,
                             repeat: Infinity,
                             delay: i * 1.5,
                             ease: "linear"
                         }}
                         className="absolute text-2xl opacity-20"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 503) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
             <div className="absolute inset-0 bg-[#fff9f2]/40 z-0" />
 
-            <div className="absolute inset-0 z-10 pointer-events-none">
+            <VisibleEffects className="absolute inset-0 z-10 pointer-events-none">
                 {[...Array(8)].map((_, i) => (
                     <motion.div key={i} animate={{ y: [-20, 1000], x: [0, 50, -50, 0], rotate: 360 }} transition={{ duration: 20 + i, repeat: Infinity, ease: "linear" }} className="absolute opacity-30 text-2xl" style={{ left: `${i * 12}%`, top: "-5%" }}>
                         🌸
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             <div className="max-w-5xl mx-auto px-6 relative z-20">
 
@@ -198,7 +207,7 @@ export default function JourneyStorySection() {
                             {/* Hình ảnh với Glow Border */}
                             <div className="w-full md:w-1/2 relative">
                                 <div className="relative aspect-[4/3] rounded-[45px] overflow-hidden border-[12px] border-white shadow-[0_25px_60px_rgba(0,0,0,0.18)] transition-all duration-700 group-hover:shadow-[#b53d54]/30 group-hover:-translate-y-3 group-hover:ring-[15px] group-hover:ring-white/40">
-                                    <Image src={card.imgLeft} alt={card.title} fill className="object-cover group-hover:scale-105 transition-transform duration-1000" />
+                                    <Image src={card.imgLeft} alt={card.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover group-hover:scale-105 transition-transform duration-1000" />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-60" />
                                 </div>
                                 <motion.div
@@ -207,7 +216,7 @@ export default function JourneyStorySection() {
                                     transition={{ delay: 0.4 }}
                                     className={`absolute w-40 h-52 rounded-[35px] border-[8px] border-white shadow-2xl z-30 overflow-hidden ${card.isReversed ? '-left-10 -bottom-10' : '-right-10 -bottom-10'} group-hover:rotate-0 transition-all duration-500 group-hover:scale-110 group-hover:shadow-[#f2cbd4]/50`}
                                 >
-                                    <Image src={card.imgRight} alt="decor" fill className="object-cover" />
+                                    <Image src={card.imgRight} alt="decor" fill sizes="160px" className="object-cover" />
                                 </motion.div>
                             </div>
 
@@ -227,7 +236,10 @@ export default function JourneyStorySection() {
                                 </div>
 
                                 <div className="pt-2 space-y-4">
-                                    {card.desc.split('.').filter((s: string) => s.trim() !== "").map((sentence: string, idx: number) => {
+                                    {(language === "en" ? translateText(card.desc, language) : card.desc)
+                                        .split(".")
+                                        .filter((s: string) => s.trim() !== "")
+                                        .map((sentence: string, idx: number) => {
                                         const style = GLOSSY_STYLES[idx % GLOSSY_STYLES.length];
                                         const isLeft = card.isReversed ? (idx % 2 !== 0) : (idx % 2 === 0);
                                         return (
@@ -287,5 +299,6 @@ export default function JourneyStorySection() {
                 </motion.div>
             </div>
         </section>
+        </LocalizedContent>
     );
 }

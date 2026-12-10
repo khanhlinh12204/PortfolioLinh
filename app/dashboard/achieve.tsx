@@ -5,6 +5,9 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Sparkles, Star } from 'lucide-react';
 import Link from 'next/link';
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 const AwardsSection = () => {
     const awards = [
@@ -51,6 +54,7 @@ const AwardsSection = () => {
     ];
 
     return (
+        <LocalizedContent>
         <section className="relative w-full py-12 bg-[#fcfaf7] overflow-hidden">
 
             {/* 1. LAYER BACKGROUND TĨNH */}
@@ -59,35 +63,35 @@ const AwardsSection = () => {
                     src="/picture/anhcv/background.jpg"
                     alt="decor"
                     fill
+                    sizes="100vw"
                     className="object-cover object-center opacity-30"
-                    priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-[#fcfaf7] via-transparent to-[#fcfaf7]"></div>
             </div>
 
             {/* 2. LAYER HIỆU ỨNG CÁNH HOA RƠI (MỚI THÊM) */}
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 900],
-                            x: [0, Math.random() * 120 - 60],
+                            x: [0, seededRandom(i * 3 + 801) * 120 - 60],
                             rotate: [0, 720]
                         }}
                         transition={{
-                            duration: 12 + Math.random() * 15,
+                            duration: 12 + seededRandom(i * 3 + 802) * 15,
                             repeat: Infinity,
                             delay: i * 1.5,
                             ease: "linear"
                         }}
                         className="absolute text-2xl opacity-20"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 803) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             <div className="relative z-20 mx-auto w-full max-w-[1600px] px-5 sm:px-8 2xl:px-12">
 
@@ -164,6 +168,7 @@ const AwardsSection = () => {
                                         src={item.image}
                                         alt={item.title}
                                         fill
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 20vw"
                                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                                     />
                                     <div className="absolute inset-0 bg-[#d85165]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
@@ -202,6 +207,7 @@ const AwardsSection = () => {
                 </div>
             </div>
         </section>
+        </LocalizedContent>
     );
 };
 

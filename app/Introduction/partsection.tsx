@@ -7,6 +7,9 @@ import {
 } from 'lucide-react';
 import { Variants } from "framer-motion";
 import Link from 'next/link';
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 const StudentJourneyMirror = () => {
     // Animation variants cho các phần tử con
@@ -35,6 +38,7 @@ const StudentJourneyMirror = () => {
 
 
     return (
+        <LocalizedContent>
         <div
             className="relative w-full min-h-screen py-20 flex flex-col items-center justify-center bg-cover bg-center bg-fixed overflow-hidden"
             style={{ backgroundImage: "url('/picture/anhcv/background.jpg')" }}
@@ -42,52 +46,52 @@ const StudentJourneyMirror = () => {
             {/* Overlay nền mờ tổng thể */}
             <div className="absolute inset-0 bg-white/15 backdrop-blur-[3px]" />
 
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 900],
-                            x: [0, Math.random() * 120 - 60],
+                            x: [0, seededRandom(i * 3 + 401) * 120 - 60],
                             rotate: [0, 720]
                         }}
                         transition={{
-                            duration: 12 + Math.random() * 15,
+                            duration: 12 + seededRandom(i * 3 + 402) * 15,
                             repeat: Infinity,
                             delay: i * 1.5,
                             ease: "linear"
                         }}
                         className="absolute text-2xl opacity-20"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 403) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             <section className="relative z-10 w-full max-w-[1400px] px-6 lg:px-12 flex flex-col lg:flex-row items-center gap-12">
-                <div className="absolute inset-0 pointer-events-none z-10">
+                <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                     {[...Array(15)].map((_, i) => (
                         <motion.div
                             key={i}
                             animate={{
                                 y: [0, 900],
-                                x: [0, Math.random() * 120 - 60],
+                                x: [0, seededRandom(i * 3 + 411) * 120 - 60],
                                 rotate: [0, 720]
                             }}
                             transition={{
-                                duration: 12 + Math.random() * 15,
+                                duration: 12 + seededRandom(i * 3 + 412) * 15,
                                 repeat: Infinity,
                                 delay: i * 1.5,
                                 ease: "linear"
                             }}
                             className="absolute text-2xl opacity-20"
-                            style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                            style={{ left: `${seededRandom(i * 3 + 413) * 100}%`, top: "-10%" }}
                         >
                             {i % 2 === 0 ? "🌸" : "🍃"}
                         </motion.div>
                     ))}
-                </div>
+                </VisibleEffects>
                 {/* 1. Phần Tiêu đề bên trái - Tinh chỉnh Typography */}
                 <div className="relative  mb-12">
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full select-none pointer-events-none opacity-[0.1] overflow-hidden">
@@ -191,9 +195,14 @@ const StudentJourneyMirror = () => {
                             <p className="text-[11px] leading-relaxed font-medium mb-4 text-[#4a3728]/80">
                                 Đề tài học sâu chẩn đoán viêm phổi từ ảnh X-quang. Kết hợp phân đoạn và phân lớp để tối ưu độ chính xác trong y tế.
                             </p>
-                            <button className="mt-auto w-full py-3 bg-[#b53d54] hover:bg-[#962d42] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-lg transition-colors">
-                                Tham gia Nghiên Cứu Khoa Học
-                            </button>
+                            <a
+                                href="https://drive.google.com/file/d/1pNlj6R8DfmghReRQLeYC9luKtkfs8NV3/view"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-auto inline-flex w-full items-center justify-center rounded-2xl bg-[#b53d54] py-3 text-[10px] font-black uppercase tracking-widest text-white shadow-lg transition-colors hover:bg-[#962d42]"
+                            >
+                                Xem báo cáo nghiên cứu (PDF)
+                            </a>
                         </motion.div>
 
                         {/* THẺ 6: ẢNH KỶ NIỆM 3 */}
@@ -217,12 +226,20 @@ const StudentJourneyMirror = () => {
                         <motion.div variants={fadeInUp} whileHover={{ y: -10 }} className="md:col-span-6 bg-white/90 backdrop-blur-md rounded-[35px] p-7 text-[#4a3728] shadow-xl border border-white flex flex-col">
                             <div className="flex justify-between items-start mb-4">
                                 <div className="p-2 bg-[#b53d54]/10 rounded-xl"><BookOpen size={22} className="text-[#b53d54]" /></div>
-                                <span className="text-[11px] font-bold bg-[#b53d54]/10 text-[#b53d54] px-3 py-1 rounded-full">Nghiên cứu khoa học</span>
+                                <span className="text-[11px] font-bold bg-[#b53d54]/10 text-[#b53d54] px-3 py-1 rounded-full">Công bố khoa học</span>
                             </div>
                             <h3 className="text-base font-black uppercase mb-2 tracking-tight">Bài báo tạp chí được công bố</h3>
                             <p className="text-[11px] leading-relaxed font-medium text-[#4a3728]/80">
                                 Công bố tại Trường Đại học Khoa học, Đại học Huế: “Phương pháp kết hợp đặc trưng thích nghi cho bài toán phân lớp bệnh viêm phổi từ hình ảnh X-quang lồng ngực”.
                             </p>
+                            <a
+                                href="https://jos.husc.edu.vn/joshusc-mitpa/articles.php?id=1402"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#b53d54] px-4 py-3 text-[10px] font-black uppercase tracking-widest text-white shadow-lg transition-colors hover:bg-[#962d42]"
+                            >
+                                Xem bài báo trên tạp chí <ArrowRight size={14} />
+                            </a>
                         </motion.div>
 
                     </div>
@@ -252,6 +269,7 @@ const StudentJourneyMirror = () => {
                 </motion.div>
             </section>
         </div>
+        </LocalizedContent>
     );
 };
 

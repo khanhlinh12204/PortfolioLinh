@@ -3,6 +3,9 @@
 import React, { useState } from 'react';
 import { Briefcase, Rocket, Trophy, Sparkles, Target, ChevronRight } from "lucide-react";
 import { motion, Variants } from "framer-motion";
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 export default function GoalSection() {
     const goals = [
         {
@@ -38,58 +41,59 @@ export default function GoalSection() {
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
     return (
+        <LocalizedContent>
         <div
             className="relative w-full py-20 flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat bg-fixed overflow-hidden z-0"
             style={{ backgroundImage: "url('/picture/anhcv/background.jpg')" }}
         >
             {/* 1. HIỆU ỨNG HOA LÁ RƠI */}
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(10)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 1000],
-                            x: [0, Math.random() * 80 - 40],
+                            x: [0, seededRandom(i * 3 + 301) * 80 - 40],
                             rotate: [0, 360]
                         }}
                         transition={{
-                            duration: 15 + Math.random() * 10,
+                            duration: 15 + seededRandom(i * 3 + 302) * 10,
                             repeat: Infinity,
                             delay: i * 2,
                             ease: "linear"
                         }}
                         className="absolute text-xl opacity-10"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 303) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             {/* 2. HẠT ÁNH SÁNG BAY LƠ LỬNG */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+            <VisibleEffects className="absolute inset-0 pointer-events-none overflow-hidden z-0">
                 {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={`p-${i}`}
                         className="absolute rounded-full bg-[#b53d54] opacity-10 blur-[2px]"
                         style={{
-                            width: Math.random() * 6 + 2 + 'px',
-                            height: Math.random() * 6 + 2 + 'px',
-                            left: Math.random() * 100 + '%',
-                            top: Math.random() * 100 + '%',
+                            width: seededRandom(i * 4 + 311) * 6 + 2 + 'px',
+                            height: seededRandom(i * 4 + 312) * 6 + 2 + 'px',
+                            left: seededRandom(i * 4 + 313) * 100 + '%',
+                            top: seededRandom(i * 4 + 314) * 100 + '%',
                         }}
                         animate={{
                             y: [0, -100, 0],
                             opacity: [0.1, 0.4, 0.1],
                         }}
                         transition={{
-                            duration: 10 + Math.random() * 10,
+                            duration: 10 + seededRandom(i * 4 + 315) * 10,
                             repeat: Infinity,
                             ease: "easeInOut",
                         }}
                     />
                 ))}
-            </div>
+            </VisibleEffects>
 
             <div className="absolute inset-0 bg-white/10 backdrop-blur-[6px] pointer-events-none z-5" />
 
@@ -177,5 +181,6 @@ export default function GoalSection() {
                 </div>
             </section>
         </div>
+        </LocalizedContent>
     );
 }

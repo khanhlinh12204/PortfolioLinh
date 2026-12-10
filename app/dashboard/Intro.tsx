@@ -4,6 +4,9 @@ import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 export default function Intro() {
     const personalStories = [
@@ -43,6 +46,7 @@ export default function Intro() {
 
     return (
         // 1. Giảm py-16 xuống py-10 và dùng h-auto để thu hẹp chiều dài
+        <LocalizedContent>
         <section className="relative w-full h-auto flex items-center justify-center py-10 px-6 md:px-12 lg:px-24 bg-[#fcfaf7] overflow-hidden">
 
             {/* --- 1. LỚP NỀN DECOR & GRADIENT --- */}
@@ -51,8 +55,8 @@ export default function Intro() {
                     src="/picture/anhcv/bg.jpg"
                     alt="Background"
                     fill
+                    sizes="100vw"
                     className="object-cover blur-[2px]"
-                    priority
                 />
             </div>
             <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
@@ -61,28 +65,28 @@ export default function Intro() {
             </div>
 
             {/* --- 2. HIỆU ỨNG CÁNH HOA & LÁ BAY --- */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <VisibleEffects className="absolute inset-0 pointer-events-none overflow-hidden">
                 {[...Array(10)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 900],
-                            x: [0, Math.random() * 120 - 60],
+                            x: [0, seededRandom(i * 3 + 901) * 120 - 60],
                             rotate: [0, 720]
                         }}
                         transition={{
-                            duration: 12 + Math.random() * 15,
+                            duration: 12 + seededRandom(i * 3 + 902) * 15,
                             repeat: Infinity,
                             delay: i * 1.5,
                             ease: "linear"
                         }}
                         className="absolute text-2xl opacity-25"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 903) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             <div className="relative z-10 w-full max-w-[1300px] flex flex-col lg:flex-row-reverse items-center justify-between gap-10 lg:gap-16">
 
@@ -112,8 +116,8 @@ export default function Intro() {
                                 src="/picture/anhcv/anhgt2.jpg"
                                 alt="Khánh Linh"
                                 fill
+                                sizes="(max-width: 768px) 320px, 420px"
                                 className="object-cover scale-110 group-hover:scale-105 transition-transform duration-700"
-                                priority
                             />
                         </motion.div>
 
@@ -130,8 +134,8 @@ export default function Intro() {
                                     transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }}
                                     className="absolute text-rose-300 text-sm"
                                     style={{
-                                        top: Math.random() * 100 + "%",
-                                        left: Math.random() * 100 + "%"
+                                        top: `${seededRandom(i * 2 + 911) * 100}%`,
+                                        left: `${seededRandom(i * 2 + 912) * 100}%`
                                     }}
                                 >
                                     ✦
@@ -226,5 +230,6 @@ export default function Intro() {
                 </div>
             </div>
         </section>
+        </LocalizedContent>
     );
 }

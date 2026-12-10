@@ -1,10 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { Star, Heart, Sparkles } from 'lucide-react';
 import Link from 'next/link';
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 const DATA = [
     {
@@ -52,19 +55,26 @@ const DATA = [
 const JourneySection = () => {
     const [isMounted, setIsMounted] = useState(false);
     const [index, setIndex] = useState(0);
+    const sectionRef = useRef<HTMLElement>(null);
+    const isInView = useInView(sectionRef, { margin: "200px 0px", amount: 0.01 });
 
     useEffect(() => {
         setIsMounted(true);
+    }, []);
+
+    useEffect(() => {
+        if (!isInView) return;
         const timer = setInterval(() => {
             setIndex((prev) => (prev + 1) % DATA.length);
         }, 5000);
         return () => clearInterval(timer);
-    }, []);
+    }, [isInView]);
 
     if (!isMounted) return null;
 
     return (
-        <section className="relative w-full py-10 bg-[#fcfaf7] overflow-hidden min-h-screen flex flex-col justify-center">
+        <LocalizedContent>
+        <section ref={sectionRef} className="relative w-full py-10 bg-[#fcfaf7] overflow-hidden min-h-screen flex flex-col justify-center">
 
             {/* BACKGROUND */}
             <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
@@ -72,35 +82,35 @@ const JourneySection = () => {
                     src="/picture/anhcv/bg.jpg"
                     alt="decor"
                     fill
+                    sizes="100vw"
                     className="object-cover object-center opacity-30"
-                    priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-[#fcfaf7] via-transparent to-[#fcfaf7]"></div>
             </div>
 
             {/* 2. LAYER HIỆU ỨNG CÁNH HOA RƠI (MỚI THÊM) */}
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 900],
-                            x: [0, Math.random() * 120 - 60],
+                            x: [0, seededRandom(i * 3 + 701) * 120 - 60],
                             rotate: [0, 720]
                         }}
                         transition={{
-                            duration: 12 + Math.random() * 15,
+                            duration: 12 + seededRandom(i * 3 + 702) * 15,
                             repeat: Infinity,
                             delay: i * 1.5,
                             ease: "linear"
                         }}
                         className="absolute text-2xl opacity-20"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 703) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             <div className="container mx-auto px-6 relative z-20">
 
@@ -180,7 +190,7 @@ const JourneySection = () => {
                                         {/* Khung viền có màu phủ cho ảnh nhỏ */}
                                         <div className="relative h-full p-[6px] bg-gradient-to-tr from-[#d85165]/40 to-[#6f5643]/20 rounded-[28px] overflow-hidden">
                                             <div className="relative h-full w-full rounded-[24px] overflow-hidden">
-                                                <Image src={DATA[index].img1} alt="img" fill className="object-cover" priority />
+                                                <Image src={DATA[index].img1} alt="img" fill sizes="(max-width: 768px) calc(100vw - 3rem), 420px" className="object-cover" />
                                             </div>
                                         </div>
                                     </div>
@@ -202,7 +212,7 @@ const JourneySection = () => {
                                         {/* Khung viền có màu phủ cho ảnh lớn */}
                                         <div className="relative h-full p-[10px] bg-gradient-to-bl from-[#d85165]/50 via-white/40 to-[#6f5643]/30 rounded-[60px] overflow-hidden shadow-xl">
                                             <div className="relative h-full w-full rounded-[50px] overflow-hidden">
-                                                <Image src={DATA[index].img2} alt="img" fill className="object-cover" />
+                                                <Image src={DATA[index].img2} alt="img" fill sizes="340px" className="object-cover" />
                                             </div>
                                         </div>
                                         <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 4, repeat: Infinity }} className="absolute -top-4 -right-4 w-14 h-14 bg-white rounded-2xl shadow-lg flex items-center justify-center border border-[#fdf0f2]">
@@ -221,6 +231,7 @@ const JourneySection = () => {
                 </div>
             </div>
         </section>
+        </LocalizedContent>
     );
 };
 

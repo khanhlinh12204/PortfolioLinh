@@ -2,7 +2,9 @@
 
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
-import { ExternalLink, Layers, Activity, Brain, Globe, Sparkles, MessageSquare, ScanEye, GraduationCap, Plane, Star } from "lucide-react";
+import { ExternalLink, Layers, Activity, Brain, Globe, Sparkles, MessageSquare, ScanEye, GraduationCap, Plane, Star, BookOpen, Smartphone } from "lucide-react";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 
 // --- DỮ LIỆU DỰ ÁN ---
 const JOURNEY_PROJECTS = [
@@ -125,6 +127,46 @@ const JOURNEY_PROJECTS = [
     isReversed: false,
     imgLeft: "/picture/khenthuong/dongtrunghathao1.png",
     imgRight: "/picture/khenthuong/dongtrunghathao2.png"
+  },
+  {
+    id: 8,
+    tag: "Công bố khoa học",
+    title: "Phương pháp kết hợp đặc trưng thích nghi cho bài toán phân lớp bệnh viêm phổi từ ảnh X-quang",
+    quote: "Bài báo được công bố trên Tạp chí Khoa học và Công nghệ, Trường Đại học Khoa học, Đại học Huế.",
+    artTitle: "Scientific Journal Publication",
+    contributions: [
+      "Kết hợp đặc trưng học sâu và đặc trưng thủ công sau giảm chiều PCA",
+      "Đề xuất cơ chế Gated Fusion cho bài toán phân lớp viêm phổi từ ảnh X-quang",
+      "KNN đạt Accuracy 94,39% và F1-score 95,59% trên đặc trưng hợp nhất"
+    ],
+    tech: "PCA • Gated Fusion • KNN • Logistic Regression",
+    role: "Nghiên cứu đặc trưng • Phân loại ảnh y tế",
+    detailsUrl: "https://jos.husc.edu.vn/joshusc-mitpa/articles.php?id=1402",
+    color: "bg-gradient-to-br from-white/95 via-[#fff8f8] to-[#f8e6e8]",
+    icon: <BookOpen className="w-5 h-5" />,
+    isReversed: true,
+    imgLeft: "/picture/projects/journal-article.png",
+    imgRight: "/picture/khenthuong/phoi.png"
+  },
+  {
+    id: 9,
+    tag: "Ứng dụng Android",
+    title: "Phát triển ứng dụng NexaDoc – quét tài liệu và xử lý PDF",
+    quote: "Ứng dụng Android giúp số hóa, nhận dạng và quản lý tài liệu ngay trên điện thoại.",
+    artTitle: "NexaDoc Smart Document Scanner",
+    contributions: [
+      "Quét tài liệu, tự động nhận diện cạnh và hiệu chỉnh phối cảnh",
+      "Nâng cao ảnh quét, nhận dạng văn bản OCR và xuất PDF",
+      "Tích hợp công cụ chỉnh sửa, quản lý tài liệu và trợ lý AI"
+    ],
+    tech: "Flutter • Dart • Google ML Kit • PDF",
+    role: "Ứng dụng Android • Xử lý ảnh • Tài liệu số",
+    detailsUrl: "https://github.com/khanhlinh12204/App---NexaDoc---Smart-Document-Scanner",
+    color: "bg-gradient-to-br from-white/95 via-[#faf7ff] to-[#f0eaff]",
+    icon: <Smartphone className="w-5 h-5" />,
+    isReversed: false,
+    imgLeft: "/picture/projects/nexadoc-ai.jpg",
+    imgRight: "/picture/projects/nexadoc-pdf.jpg"
   }
 ];
 
@@ -187,10 +229,15 @@ const SakuraConnectionPath = ({ containerRef }: { containerRef: React.RefObject<
       {petals.map((p) => (
         <motion.div
           key={p.id}
-          initial={{ opacity: 0, scale: 0 }}
-          whileInView={{ opacity: 0.55, scale: 1 }}
-          animate={{ y: [0, 4, 0], rotate: [0, 180] }}
-          transition={{ duration: 10 + (p.id.length % 6), repeat: Infinity, delay: p.delay }}
+          initial={{ opacity: 0, scale: 0, y: 0, rotate: 0 }}
+          whileInView={{ opacity: 0.55, scale: 1, y: [0, 4, 0], rotate: [0, 180] }}
+          viewport={{ once: false, amount: 0.1 }}
+          transition={{
+            opacity: { duration: 0.4 },
+            scale: { duration: 0.4 },
+            y: { duration: 10 + (p.id.length % 6), repeat: Infinity, delay: p.delay },
+            rotate: { duration: 10 + (p.id.length % 6), repeat: Infinity, delay: p.delay }
+          }}
           className="absolute text-[#d9a2aa]"
           style={{ top: p.top, left: p.left, fontSize: `${p.size}px` }}
         >🌸</motion.div>
@@ -204,6 +251,7 @@ export default function FeaturedTechJourney() {
   const sectionRef = useRef<HTMLDivElement | null>(null);
 
   return (
+    <LocalizedContent>
     <section
       ref={sectionRef}
       className="relative w-full py-24 bg-[#fffcf9] overflow-hidden"
@@ -217,15 +265,16 @@ export default function FeaturedTechJourney() {
     >
       <div className="absolute inset-0 bg-[#fffaf8]/70 backdrop-blur-[2px]" />
 
-      <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
+      <VisibleEffects className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
         {[...Array(24)].map((_, i) => (
           <motion.div
             key={i}
-            animate={{
+            whileInView={{
               y: [0, 1200],
               x: [0, (i % 2 === 0 ? -1 : 1) * (24 + (i % 5) * 8)],
               rotate: [0, 720]
             }}
+            viewport={{ once: false }}
             transition={{
               duration: 18 + (i % 4) * 3,
               repeat: Infinity,
@@ -242,7 +291,7 @@ export default function FeaturedTechJourney() {
             {i % 2 === 0 ? "🌸" : "🍃"}
           </motion.div>
         ))}
-      </div>
+      </VisibleEffects>
 
       <SakuraConnectionPath containerRef={sectionRef} />
 
@@ -315,8 +364,18 @@ export default function FeaturedTechJourney() {
                 className={`flex flex-col items-center gap-10 md:flex-row md:gap-12 lg:gap-20 ${item.isReversed ? 'md:flex-row-reverse' : ''}`}
               >
                 <div className="group relative w-full md:w-1/2" onMouseEnter={() => setHoveredId(item.id)} onMouseLeave={() => setHoveredId(null)}>
-                  <div className={`relative z-10 aspect-[4/3] overflow-hidden rounded-[2rem] border-[6px] border-white bg-white shadow-[0_24px_60px_-28px_rgba(74,55,40,0.48)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_32px_70px_-28px_rgba(74,55,40,0.55)] ${isThesis ? 'ring-2 ring-[#d85165]/35' : 'ring-1 ring-[#9b5960]/10'}`}>
-                    <img src={item.imgLeft} alt={`Hình ảnh dự án: ${item.title}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.03]" />
+                  <div className={`relative z-10 ${item.tag === "Công bố khoa học" ? "aspect-[16/9]" : "aspect-[4/3]"} overflow-hidden rounded-[2rem] border-[6px] border-white bg-white shadow-[0_24px_60px_-28px_rgba(74,55,40,0.48)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_32px_70px_-28px_rgba(74,55,40,0.55)] ${isThesis ? 'ring-2 ring-[#d85165]/35' : 'ring-1 ring-[#9b5960]/10'}`}>
+                    <img
+                      src={item.imgLeft}
+                      alt={`Hình ảnh dự án: ${item.title}`}
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-full w-full transition-all duration-700 ${
+                        item.tag === "Công bố khoa học"
+                          ? "bg-white object-contain"
+                          : "object-cover group-hover:scale-[1.03]"
+                      }`}
+                    />
                     <div className="absolute inset-x-4 top-4 flex items-center justify-between">
                       <span className="max-w-[75%] truncate rounded-full border border-white/50 bg-[#fffaf8]/90 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#754a4b] shadow-sm backdrop-blur-md">
                         {item.tag}
@@ -433,5 +492,6 @@ export default function FeaturedTechJourney() {
         </div>
       </div>
     </section>
+    </LocalizedContent>
   );
 }

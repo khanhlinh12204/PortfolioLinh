@@ -3,6 +3,9 @@
 import React from 'react';
 import { Users, Target, Zap, MessageSquare, Award, BookOpen, Heart, Wallet, Sparkles } from 'lucide-react';
 import { motion, Variants } from "framer-motion";
+import seededRandom from "@/app/utils/seededRandom";
+import VisibleEffects from "@/app/component/VisibleEffects";
+import { LocalizedContent } from "@/app/language";
 const LEADERSHIP_DATA = [
     {
         role: "Ủy viên Liên Chi Hội",
@@ -62,33 +65,34 @@ const cardVariants: Variants = {
 
 export default function LeadershipSection() {
     return (
+        <LocalizedContent>
         <div
-            className="relative w-full py-20 bg-cover bg-center bg-no-repeat bg-fixed"
+            className="relative w-full overflow-x-clip bg-cover bg-center bg-no-repeat bg-fixed py-20"
             style={{ backgroundImage: "url('/picture/anhcv/background.jpg')" }}
         >
             {/* Hiệu ứng hoa rơi giữ nguyên */}
-            <div className="absolute inset-0 pointer-events-none z-10">
+            <VisibleEffects className="absolute inset-0 pointer-events-none z-10">
                 {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={i}
                         animate={{
                             y: [0, 900],
-                            x: [0, Math.random() * 120 - 60],
+                            x: [0, seededRandom(i * 3 + 1) * 120 - 60],
                             rotate: [0, 720]
                         }}
                         transition={{
-                            duration: 12 + Math.random() * 15,
+                            duration: 12 + seededRandom(i * 3 + 2) * 15,
                             repeat: Infinity,
                             delay: i * 1.5,
                             ease: "linear"
                         }}
                         className="absolute text-2xl opacity-20"
-                        style={{ left: `${Math.random() * 100}%`, top: "-10%" }}
+                        style={{ left: `${seededRandom(i * 3 + 3) * 100}%`, top: "-10%" }}
                     >
                         {i % 2 === 0 ? "🌸" : "🍃"}
                     </motion.div>
                 ))}
-            </div>
+            </VisibleEffects>
 
             <div className="absolute inset-0 bg-white/20 backdrop-blur-[2px] pointer-events-none" />
 
@@ -211,5 +215,6 @@ export default function LeadershipSection() {
                 </div>
             </motion.section>
         </div>
+        </LocalizedContent>
     );
 }

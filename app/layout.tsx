@@ -5,6 +5,7 @@ import Header from "./component/header";
 import { Sedgwick_Ave_Display } from 'next/font/google';
 import ArtisticFooter from "./component/Footer";
 import ScrollProgress from "./component/ScrollProgress";
+import { LanguageProvider } from "./language";
 
 const sedgwick = Sedgwick_Ave_Display({
   subsets: ['latin'],
@@ -40,15 +41,17 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="vi"
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${sedgwick.variable} h-full antialiased`}
     >
       <body className={lora.className}>
-        <ScrollProgress />
-        <Header />
-        {children}
-        <ArtisticFooter />
+        <LanguageProvider>
+          <ScrollProgress />
+          <Header />
+          {children}
+          <ArtisticFooter />
+        </LanguageProvider>
       </body>
     </html>
   );
